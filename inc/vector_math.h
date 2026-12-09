@@ -105,4 +105,49 @@ static void print_matrix(float_matrix2x2_t* mat)
     printf("Matrix: ([%f, %f], [%f, %f])\n", MATRIX2x2_PRINT_FORMAT(*mat));
 }
 
+/// @brief Convert a vector of polar coordinates to cartesian coordinates
+static float_vector2_t float_vector2_polar_to_cartesian(const float_vector2_t polar)
+{
+    float radius = polar.x;
+    float angle = polar.y;
+
+    return (float_vector2_t){
+        radius * cos(angle), radius * sin(angle) 
+    };
+}
+
+/// @brief Convert a vector of polar coordinates to cartesian coordinates (in-place manipulation!)
+static void float_vector2_polar_to_cartesian_INPLACE(float_vector2_t* polar)
+{
+    if (!null_check(p_polar)) return;
+    float radius = polar->x;
+    float angle = polar->y;
+
+    polar->x = radius * cos(angle);
+    polar->y = radius * sin(angle);
+}
+
+/// @brief Convert a vector of cartesian coordinates to polar coordinates
+static float_vector2_t float_vector2_cartesian_to_polar(const float_vector2_t cartesian)
+{
+    float radius = sqrt(pow(cartesian.x, 2) + pow(cartesian.y, 2));
+    float angle = atan(cartesian.y/cartesian.x);
+
+    return (float_vector2_t){
+        radius, angle 
+    };
+}
+
+/// @brief Convert a vector of cartesian coordinates to polar coordinates (in-place manipulation!)
+static void float_vector2_cartesian_to_polar_INPLACE(float_vector2_t* cartesian)
+{
+    if (!null_check(cartesian)) return;
+
+    float radius = sqrt(pow(cartesian->x, 2) + pow(cartesian->y, 2));
+    float angle = atan(cartesian->y/cartesian->x);
+
+    cartesian->x = radius;
+    cartesian->y = angle;
+}
+
 #endif 
