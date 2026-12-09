@@ -98,13 +98,13 @@ static float_matrix2x2_t float_matrix2x2_rotation(float angle)
 #define VECTOR2_PRINT_FORMAT(vector) (vector).x, (vector).y
 #define MATRIX2x2_PRINT_FORMAT(matrix) (matrix).a, (matrix).b, (matrix).c, (matrix).d
 
-static void print_vector(float_vector2_t* vec)
+static void float_vector2_print(float_vector2_t* vec)
 {
     if (!null_check(vec)) return;
     printf("Vector: (%f, %f)\n", VECTOR2_PRINT_FORMAT(*vec));
 }
 
-static void print_matrix(float_matrix2x2_t* mat)
+static void float_matrix2x2_print(float_matrix2x2_t* mat)
 {
     if (!null_check(mat)) return;
     printf("Matrix: ([%f, %f], [%f, %f])\n", MATRIX2x2_PRINT_FORMAT(*mat));
@@ -124,7 +124,7 @@ static float_vector2_t float_vector2_polar_to_cartesian(const float_vector2_t po
 /// @brief Convert a vector of polar coordinates to cartesian coordinates (in-place manipulation!)
 static void float_vector2_polar_to_cartesian_INPLACE(float_vector2_t* polar)
 {
-    if (!null_check(p_polar)) return;
+    if (!null_check(polar)) return;
     float radius = polar->x;
     float angle = polar->y;
 
