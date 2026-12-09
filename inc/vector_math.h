@@ -12,6 +12,11 @@ typedef struct
     float x, y;
 } float_vector2_t;
 
+static const float_vector2_t ZERO_VECTOR = {
+    .x = 0.0f,
+    .y = 0.0f
+};
+
 /// @brief Type definition for 2 by 2 floating-point matrices   [(a, b), (c, d)]
 typedef struct {
     float a, b, c, d;
