@@ -1,2 +1,3 @@
 # FluidDynamiCs
-A fun project aiming to create fluid dynamics simulations. Built in C.
+
+This project aims to perform simple fluid dynamics simulations. The project will be coded entirely in C.
