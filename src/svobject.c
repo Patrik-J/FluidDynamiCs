@@ -16,23 +16,24 @@ svobject_t* svobject_init(void)
     return svobject;
 }
 
-error_code_t svobject_boundary_set_all(svobject_t* svobject, uint16_t num_points, const vector2_t* boundary)
+int svobject_boundary_set_all(svobject_t* svobject, uint16_t num_points, const vector2_t* boundary)
 {
-    OK_OR_NULL_ERROR(svobject);
-    OK_OR_NULL_ERROR(boundary);
+    NULL_CHECK_RETURN(svobject);
+    NULL_CHECK_RETURN(boundary);
+
     // do not allow changes of all points if already initialized
     CHECK_SVOBJECT_INITIALIZED(svobject);
-    if (num_points >= MAX_BOUNDARY_POINTS) return INVALID_ARGUMENT;
+    CHECK_NUMBER_MAX(num_points, MAX_BOUNDARY_POINTS);
     for (uint16_t i = 0; i < num_points; i++) svobject->boundary[i] = boundary[i];
     svobject->boundary_initialized = true;
     return OK;
 }
 
-error_code_t svobject_boundary_generate(svobject_t* svobject, svobject_generator_func generator, uint16_t num_points)
+int svobject_boundary_generate(svobject_t* svobject, svobject_generator_func generator, uint16_t num_points)
 {
-    OK_OR_NULL_ERROR(svobject);
+    NULL_CHECK_RETURN(svobject);
     CHECK_SVOBJECT_INITIALIZED(svobject);
-    if (num_points >= MAX_BOUNDARY_POINTS) return INVALID_ARGUMENT;
+    CHECK_NUMBER_MAX(num_points, MAX_BOUNDARY_POINTS);
 
     float angle, radius;
     float dr = 0.01;
@@ -102,10 +103,10 @@ float svobject_max_height(svobject_t* svobject)
     return max_y - min_y;
 }
 
-error_code_t svobject_center(svobject_t* svobject, vector2_t* center)
+int svobject_center(svobject_t* svobject, vector2_t* center)
 {
-    OK_OR_NULL_ERROR(svobject);
-    OK_OR_NULL_ERROR(center);
+    NULL_CHECK_RETURN(svobject);
+    NULL_CHECK_RETURN(center);
     CHECK_SVOBJECT_INITIALIZED(svobject);
 
     (*center).x = 0.0f;
@@ -119,9 +120,9 @@ error_code_t svobject_center(svobject_t* svobject, vector2_t* center)
     return OK;
 }
 
-error_code_t svobject_rotate(svobject_t* svobject, float angle)
+int svobject_rotate(svobject_t* svobject, float angle)
 {
-    OK_OR_NULL_ERROR(svobject);
+    NULL_CHECK_RETURN(svobject);
     CHECK_SVOBJECT_INITIALIZED(svobject);
 
     matrix_2x2_t rotation_matrix = matrix2x2_rot(angle);
@@ -131,9 +132,9 @@ error_code_t svobject_rotate(svobject_t* svobject, float angle)
     return OK;
 }
 
-error_code_t svobject_scale(svobject_t* svobject, float scale)
+int svobject_scale(svobject_t* svobject, float scale)
 {
-    OK_OR_NULL_ERROR(svobject);
+    NULL_CHECK_RETURN(svobject);
     CHECK_SVOBJECT_INITIALIZED(svobject);
 
     for (uint16_t i = 0; i < svobject->num_points; i++) vector2_mult_inpl(&(svobject->boundary[i]), scale);

@@ -11,12 +11,13 @@ vector2_t vector2_add(vector2_t v1, vector2_t v2)
     };
 }
 
-void vector2_add_inpl(vector2_t *v1, vector2_t *v2)
+int vector2_add_inpl(vector2_t *v1, vector2_t *v2)
 {
-    OK_OR_NULL(v1);
-    OK_OR_NULL(v2);
+    NULL_CHECK_RETURN(v1);
+    NULL_CHECK_RETURN(v2);
     (*v1).x += (*v2).x;
     (*v1).y += (*v2).y;
+    return OK;
 }
 
 vector2_t vector2_sub(vector2_t v1, vector2_t v2)
@@ -26,12 +27,13 @@ vector2_t vector2_sub(vector2_t v1, vector2_t v2)
     };
 }
 
-void vector2_sub_inpl(vector2_t *v1, vector2_t *v2)
+int vector2_sub_inpl(vector2_t *v1, vector2_t *v2)
 {
-    OK_OR_NULL(v1);
-    OK_OR_NULL(v2);
+    NULL_CHECK_RETURN(v1);
+    NULL_CHECK_RETURN(v2);
     (*v1).x -= (*v2).x;
     (*v1).y -= (*v2).y;
+    return OK;
 }
 
 vector2_t vector2_mult(vector2_t v, float f)
@@ -41,11 +43,12 @@ vector2_t vector2_mult(vector2_t v, float f)
     };
 }
 
-void vector2_mult_inpl(vector2_t* v, float f)
+int vector2_mult_inpl(vector2_t* v, float f)
 {
-    OK_OR_NULL(v);
+    NULL_CHECK_RETURN(v);
     (*v).x *= f;
     (*v).y *= f;
+    return OK;
 }
 
 vector2_t vector2_div(vector2_t v, float f)
@@ -55,11 +58,12 @@ vector2_t vector2_div(vector2_t v, float f)
     };
 }
 
-void vector2_div_inpl(vector2_t* v, float f)
+int vector2_div_inpl(vector2_t* v, float f)
 {
-    OK_OR_NULL(v);
+    NULL_CHECK_RETURN(v);
     (*v).x /= f;
     (*v).y /= f;
+    return OK;
 }
 
 float vector2_prod(vector2_t v1, vector2_t v2)
@@ -76,10 +80,11 @@ vector2_t vector2_as_polar(vector2_t v)
     };
 }
 
-void vector2_as_polar_inpl(vector2_t* v)
+int vector2_as_polar_inpl(vector2_t* v)
 {
-    OK_OR_NULL(v);
+    NULL_CHECK_RETURN(v);
     *v = vector2_as_polar(*v);
+    return OK;
 }
 
 vector2_t vector2_as_cart(vector2_t v)
@@ -91,10 +96,11 @@ vector2_t vector2_as_cart(vector2_t v)
     };
 }
 
-void vector2_as_cart_inpl(vector2_t* v)
+int vector2_as_cart_inpl(vector2_t* v)
 {
-    OK_OR_NULL(v);
+    NULL_CHECK_RETURN(v);
     *v = vector2_as_cart(*v);
+    return OK;
 }
 
 matrix_2x2_t matrix_2x2_add(matrix_2x2_t m1, matrix_2x2_t m2)
@@ -104,14 +110,15 @@ matrix_2x2_t matrix_2x2_add(matrix_2x2_t m1, matrix_2x2_t m2)
     };
 }
 
-void matrix_2x2_add_inpl(matrix_2x2_t* m1, matrix_2x2_t* m2)
+int matrix_2x2_add_inpl(matrix_2x2_t* m1, matrix_2x2_t* m2)
 {
-    OK_OR_NULL(m1);
-    OK_OR_NULL(m2);
+    NULL_CHECK_RETURN(m1);
+    NULL_CHECK_RETURN(m2);
     (*m1).a += (*m2).a;
     (*m1).b += (*m2).b;
     (*m1).c += (*m2).c;
     (*m1).d += (*m2).d;
+    return OK;
 }
 
 matrix_2x2_t matrix_2x2_sub(matrix_2x2_t m1, matrix_2x2_t m2)
@@ -121,14 +128,15 @@ matrix_2x2_t matrix_2x2_sub(matrix_2x2_t m1, matrix_2x2_t m2)
     };
 }
 
-void matrix_2x2_sub_inpl(matrix_2x2_t* m1, matrix_2x2_t* m2)
+int matrix_2x2_sub_inpl(matrix_2x2_t* m1, matrix_2x2_t* m2)
 {
-    OK_OR_NULL(m1);
-    OK_OR_NULL(m2);
+    NULL_CHECK_RETURN(m1);
+    NULL_CHECK_RETURN(m2);
     (*m1).a -= (*m2).a;
     (*m1).b -= (*m2).b;
     (*m1).c -= (*m2).c;
     (*m1).d -= (*m2).d;
+    return OK;
 }
 
 matrix_2x2_t matrix2x2_prod(matrix_2x2_t m1, matrix_2x2_t m2)
@@ -141,11 +149,12 @@ matrix_2x2_t matrix2x2_prod(matrix_2x2_t m1, matrix_2x2_t m2)
     };
 }
 
-void matrix2x2_prod_inpl(matrix_2x2_t* m1, matrix_2x2_t* m2)
+int matrix2x2_prod_inpl(matrix_2x2_t* m1, matrix_2x2_t* m2)
 {
-    OK_OR_NULL(m1);
-    OK_OR_NULL(m2);
+    NULL_CHECK_RETURN(m1);
+    NULL_CHECK_RETURN(m2);
     *m1 = matrix2x2_prod(*m1, *m2);
+    return OK;
 }
 
 vector2_t matrix2x2_vector2_prod(matrix_2x2_t m, vector2_t v)
@@ -156,11 +165,12 @@ vector2_t matrix2x2_vector2_prod(matrix_2x2_t m, vector2_t v)
     };
 }
 
-void matrix2x2_vector2_prod_inpl(matrix_2x2_t* m, vector2_t* v)
+int matrix2x2_vector2_prod_inpl(matrix_2x2_t* m, vector2_t* v)
 {
-    OK_OR_NULL(m);
-    OK_OR_NULL(v);
+    NULL_CHECK_RETURN(m);
+    NULL_CHECK_RETURN(v);
     *v = matrix2x2_vector2_prod(*m, *v);
+    return OK;
 }
 
 matrix_2x2_t matrix2x2_rot(float angle)
