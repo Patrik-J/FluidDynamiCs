@@ -1,10 +1,7 @@
 #ifndef INCLUDE_SCALABLE_VECTOR_OBJECT_H_
 #define INCLUDE_SCALABLE_VECTOR_OBJECT_H_
 
-// #include <stdlib.h>
 #include <stdint.h>
-// #include <string.h>
-// #include <stdio.h>
 #include <stdbool.h>
 
 #include "errors.h"
